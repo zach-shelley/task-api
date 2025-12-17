@@ -1,26 +1,37 @@
 from app import app, db, Task
 
 with app.app_context():
+    db.drop_all()
+    db.create_all()
 
-    task1 = Task(
-        task='Attend Global Entry appointment',
-        assigned='Zach'
-    )
+    tasks = [
+        Task(
+            task='Attend Global Entry appointment',
+            assigned='Zach',
+            completed=False,
 
-    task2 = Task(
-        task='Finish Christmas shopping',
-        assigned='Zach'
-    )
+        ),
 
-    task3 = Task(
-        task='Complete Responsive Web Design certification',
-        assigned='Zach'
-    )
+        Task(
+            task='Finish Christmas shopping',
+            assigned='Zach',
+            completed=False
+        ),
+
+        Task(
+            task='Complete Responsive Web Design certification',
+            assigned='Zach',
+            completed=True
+        ),
+        Task(
+            task='Learn flask + Web APIs',
+            assigned='Zach',
+            completed=False
+        )
+    ]
 
 
-    db.session.add(task1)
-    db.session.add(task2)
-    db.session.add(task3)
+    db.session.add_all(tasks)
 
     db.session.commit()
 
